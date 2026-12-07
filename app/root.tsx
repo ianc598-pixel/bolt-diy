@@ -1,7 +1,7 @@
 import { useStore } from '@nanostores/react';
 import tailwindReset from '@unocss/reset/tailwind-compat.css?url';
 import { useEffect } from 'react';
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, type LinksFunction } from 'react-router';
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, type LinksFunction, type MetaFunction } from 'react-router';
 import { cssTransition, ToastContainer } from 'react-toastify';
 
 import reactToastifyStyles from 'react-toastify/dist/ReactToastify.css?url';
@@ -20,6 +20,10 @@ export const links: LinksFunction = () => [
     rel: 'icon',
     href: '/favicon.svg',
     type: 'image/svg+xml',
+  },
+  {
+    rel: 'manifest',
+    href: '/manifest.webmanifest',
   },
 
   // Preload critical styles for faster FCP
@@ -43,6 +47,8 @@ export const links: LinksFunction = () => [
     as: 'style',
   },
 ];
+
+export const meta: MetaFunction = () => [{ name: 'theme-color', content: '#8A5FFF' }];
 
 const inlineThemeCode = stripIndents`
   setTutorialKitTheme();
